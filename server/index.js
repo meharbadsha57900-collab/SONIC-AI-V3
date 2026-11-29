@@ -4,11 +4,9 @@ import cors from "cors";
 import "dotenv/config";
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.use(cors({
-  origin: "http://localhost:5173"
-}));
+app.use(cors());
 
 app.use(express.json({ limit: "1mb" }));
 
@@ -151,6 +149,6 @@ app.post("/api/image", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`SONIC AI V3 Backend: http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`SONIC AI V3 Backend running on port ${PORT}`);
 });
